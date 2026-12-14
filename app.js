@@ -16,6 +16,9 @@ const dateLabel = `${new Intl.DateTimeFormat('ko-KR', { timeZone:'Asia/Seoul',ye
 fill('[data-groom]',wedding.groom||'신랑');
 fill('[data-bride]',wedding.bride||'신부');
 fill('[data-numeric-date]',numericDate);
+fill('[data-cover-date]', numericDate.replaceAll(' ', ''));
+const weekday = new Intl.DateTimeFormat('ko-KR', { timeZone:'Asia/Seoul', weekday:'short' }).format(date);
+fill('[data-weekday]', '(' + weekday + ')');
 fill('[data-date-label]',dateLabel);
 fill('[data-time-label]',timeLabel);
 document.querySelector('time').dateTime=wedding.date;
@@ -118,7 +121,7 @@ startRunner($('#runner'), wedding.date);
 
 // Scroll-linked motion uses native scrolling, including mobile Safari.
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-for (const block of document.querySelectorAll('.letter h2, .letter > p:not(.eyebrow)')) {
+for (const block of document.querySelectorAll('.letter-intro h2, .letter > p')) {
   const lines = []; let line = document.createElement('span');
   line.className = 'story-line';
   for (const node of [...block.childNodes]) {
@@ -127,7 +130,7 @@ for (const block of document.querySelectorAll('.letter h2, .letter > p:not(.eyeb
   }
   lines.push(line); block.replaceChildren(...lines);
 }
-const motionNodes = [...document.querySelectorAll('.story-line, .letter > .eyebrow, .letter-sign, .album-heading, .day-intro, .calendar-wrap, .countdown-wrap, .location-layout > *, .attendance-section > *, .game-heading, .journey-panel, #guestbook, .footer')];
+const motionNodes = [...document.querySelectorAll('.story-line, .letter-intro .eyebrow, .rings, .letter-sign, .album-heading, .day-intro, .calendar-wrap, .countdown-wrap, .location-layout > *, .attendance-section > *, .game-heading, .journey-panel, #guestbook, .footer')];
 const photoStory = document.querySelector('.opening');
 const portrait = document.querySelector('.cover');
 const bowPhoto = document.querySelector('.bow-photo');
@@ -154,6 +157,7 @@ function paintScrollStory() {
   });
   const travel = Math.max(1, photoStory.offsetHeight - portrait.offsetHeight);
   const progress = clamp(-photoRect.top / travel);
+  portrait.style.setProperty('--reveal', reduced ? '0' : String(progress));
   const bow = clamp((progress - .28) / .38);
   portrait.style.setProperty('--bow-progress', reduced || !bowReady ? '0' : String(bow * bow * (3 - 2 * bow)));
   portrait.style.setProperty('--thanks-progress', String(reduced || !bowReady ? 0 : clamp((progress - .6) / .25)));
