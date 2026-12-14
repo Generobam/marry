@@ -11,17 +11,19 @@ async function adminRequest(path,options={}) {
 }
 function feedback(message,error=false){$('#admin-feedback').textContent=message;$('#admin-feedback').dataset.state=error?'error':'success';}
 function clearSession(){token='';clearTimeout(expiry);responses=[];records.guestbook=[];records.album=[];clearPreview();$('#admin-album-upload').reset();$('#admin-upload-status').textContent='';for(const key of ['rsvps','guestbook','album'])$(`#admin-${key}`).replaceChildren();$('#admin-content').hidden=true;$('#admin-login').hidden=false;$('#admin-summary').textContent='';}
-if(!configured || !participation.supabaseUrl || !participation.publishableKey){$('#admin-login button').disabled=true;feedback('저장 서비스 연결 후 관리자 계정으로 로그인할 수 있어요.');}
+const loginReady=Boolean(configured && participation.supabaseUrl && participation.publishableKey);
+if(!loginReady){feedback('저장 서비스 연결 후 관리자 계정으로 로그인할 수 있어요.');}
 $('#admin-login').addEventListener('submit',async event=>{
-  event.preventDefault();const form=event.currentTarget;const button=form.querySelector('button');button.disabled=true;feedback('로그인하고 있어요…');
+  event.preventDefault();if(!loginReady)return;const form=event.currentTarget;const button=form.querySelector('button');button.disabled=true;feedback('로그인하고 있어요…');
   try {
     const response=await fetch(`${participation.supabaseUrl}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:participation.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({email:form.elements.email.value,password:form.elements.password.value})});
-    const data=await response.json();if(!response.ok)throw new Error('이메일과 비밀번호를 확인해 주세요.');token=data.access_token;form.elements.password.value='';
+    const data=await response.json();if(!response.ok)throw new Error('이메일과 비밀번호를 확인해 주세요.');token=data.access_token;
     await adminRequest('/admin/rsvps',{token});
     expiry=setTimeout(()=>{clearSession();feedback('로그인이 만료됐어요. 다시 로그인해 주세요.',true);},Math.max(0,(data.expires_in-30)*1000));
     $('#admin-login').hidden=true;$('#admin-content').hidden=false;await refresh();
-  } catch(error){clearSession();feedback(error.message,true);}finally{button.disabled=false;}
+  } catch(error){clearSession();feedback(error.message,true);}finally{form.elements.password.value='';button.disabled=false;}
 });
+$('#admin-login button').disabled=!loginReady;
 $('#admin-logout').addEventListener('click',()=>{const old=token;clearSession();feedback('로그아웃했어요.');fetch(`${participation.supabaseUrl}/auth/v1/logout`,{method:'POST',headers:{apikey:participation.publishableKey,Authorization:`Bearer ${old}`}}).catch(()=>{});});
 async function allResponses(){let items=[];let more=true;while(more){const page=await adminRequest(`/admin/rsvps?offset=${items.length}`,{token});items.push(...page.items);more=page.more;}return items;}
 function button(label,action){const node=document.createElement('button');node.type='button';node.className='text-button';node.textContent=label;node.addEventListener('click',async()=>{node.disabled=true;try{await action();}catch(error){feedback(error.message,true);}finally{node.disabled=false;}});return node;}

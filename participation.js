@@ -6,7 +6,7 @@ const nameField = '<label>보내는 분<input name="name" autocomplete="name" ma
 const passwordField = '<label>확인 비밀번호<input type="password" name="password" minlength="8" maxlength="80" autocomplete="new-password" required placeholder="8자 이상 입력해 주세요"></label>';
 const notice = '<p class="connection-note" data-connection-note hidden>지금은 접수를 준비하고 있어요. 아직 전송되지 않습니다.</p>';
 function dialogMarkup(id,title,content,submit) {
-  return `<dialog id="${id}" class="participation-dialog" aria-labelledby="${id}-title"><header class="participation-dialog-header"><h2 id="${id}-title">${title}</h2><button type="button" class="dialog-close icon-button" data-close aria-label="닫기">×</button></header>${notice}<form>${content}${honeypot}<p class="form-feedback" role="status"></p><button class="button form-submit" type="submit">${submit}</button></form></dialog>`;
+  return `<dialog id="${id}" class="participation-dialog" aria-labelledby="${id}-title"><header class="participation-dialog-header"><h2 id="${id}-title">${title}</h2><button type="button" class="dialog-close icon-button" data-close aria-label="닫기">×</button></header>${notice}<form method="post">${content}${honeypot}<p class="form-feedback" role="status"></p><button class="button form-submit" type="submit">${submit}</button></form></dialog>`;
 }
 export function startParticipation(wedding) {
   document.body.insertAdjacentHTML('beforeend',

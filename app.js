@@ -22,8 +22,7 @@ document.querySelector('time').dateTime=wedding.date;
 document.title=`${wedding.groom||'신랑'} ♥ ${wedding.bride||'신부'} · ${numericDate}`;
 document.querySelector('meta[property="og:title"]').content=`${wedding.groom||'신랑'} ♥ ${wedding.bride||'신부'} · 결혼합니다`;
 document.querySelector('meta[property="og:description"]').content=`${dateLabel} · ${wedding.venue||'우리의 첫 번째 모험에 초대합니다.'}`;
-$('.header-date').firstChild.textContent=`${String(year).slice(-2)}. ${String(month).padStart(2,'0')}. ${String(day).padStart(2,'0')} `;
-
+$('.share-icon').addEventListener('click', () => $('#share-invitation').click());
 if(wedding.venue) {
   fill('[data-venue-short]',[wedding.venue,wedding.hall].filter(Boolean).join(' · '));
   $('#venue-name').textContent=wedding.venue;
@@ -119,7 +118,7 @@ startRunner($('#runner'), wedding.date);
 
 // Scroll-linked motion uses native scrolling, including mobile Safari.
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-for (const block of document.querySelectorAll('.hero-copy h1, .hero-description, .letter h2, .letter > p:not(.eyebrow)')) {
+for (const block of document.querySelectorAll('.letter h2, .letter > p:not(.eyebrow)')) {
   const lines = []; let line = document.createElement('span');
   line.className = 'story-line';
   for (const node of [...block.childNodes]) {
@@ -128,9 +127,9 @@ for (const block of document.querySelectorAll('.hero-copy h1, .hero-description,
   }
   lines.push(line); block.replaceChildren(...lines);
 }
-const motionNodes = [...document.querySelectorAll('.story-line, .hero-copy > .eyebrow, .couple-names, .hero-date, .letter > .eyebrow, .letter-sign, .album-heading, .day-intro, .calendar-wrap, .countdown-wrap, .location-layout > *, .attendance-section > *, .game-heading, .journey-panel, #guestbook, .footer')];
-const photoStory = document.querySelector('.photo-story');
-const portrait = document.querySelector('.hero-photo');
+const motionNodes = [...document.querySelectorAll('.story-line, .letter > .eyebrow, .letter-sign, .album-heading, .day-intro, .calendar-wrap, .countdown-wrap, .location-layout > *, .attendance-section > *, .game-heading, .journey-panel, #guestbook, .footer')];
+const photoStory = document.querySelector('.opening');
+const portrait = document.querySelector('.cover');
 const bowPhoto = document.querySelector('.bow-photo');
 let bowReady = false;
 bowPhoto.decode().then(() => { bowReady = true; queueScrollStory(); }).catch(() => {});
@@ -153,13 +152,11 @@ function paintScrollStory() {
     node.style.opacity = String(.12 + .88 * eased);
     node.style.translate = `0 ${shift}px`;
   });
-  const travel = Math.max(1, photoStory.offsetHeight - portrait.offsetHeight - 32);
-  const progress = clamp((32 - photoRect.top) / travel);
-  portrait.style.transform = reduced ? 'none' : `scale(${.82 + .18 * progress})`;
-  portrait.style.borderRadius = reduced ? '' : `${24 * (1 - progress)}px`;
+  const travel = Math.max(1, photoStory.offsetHeight - portrait.offsetHeight);
+  const progress = clamp(-photoRect.top / travel);
   const bow = clamp((progress - .28) / .38);
   portrait.style.setProperty('--bow-progress', reduced || !bowReady ? '0' : String(bow * bow * (3 - 2 * bow)));
-  portrait.style.setProperty('--thanks-progress', String(reduced ? 1 : clamp((progress - .6) / .25)));
+  portrait.style.setProperty('--thanks-progress', String(reduced || !bowReady ? 0 : clamp((progress - .6) / .25)));
 }
 function queueScrollStory() {
   if (!motionFrame) motionFrame = requestAnimationFrame(paintScrollStory);
