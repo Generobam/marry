@@ -1,7 +1,5 @@
 import { wedding } from './wedding-config.js';
 import { countdownTo, koreaDateParts, calendarCells } from './date-utils.js';
-import { startRunner } from './runner.js';
-import { startJourney } from './journey.js';
 import { startAlbum } from './album.js';
 import { album } from './album-config.js';
 import { startParticipation } from './participation.js';
@@ -17,15 +15,14 @@ fill('[data-groom]',wedding.groom||'신랑');
 fill('[data-bride]',wedding.bride||'신부');
 fill('[data-numeric-date]',numericDate);
 fill('[data-cover-date]', numericDate.replaceAll(' ', ''));
-const weekday = new Intl.DateTimeFormat('ko-KR', { timeZone:'Asia/Seoul', weekday:'short' }).format(date);
+const weekday = new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Seoul', weekday:'short' }).format(date);
 fill('[data-weekday]', '(' + weekday + ')');
-fill('[data-date-label]',dateLabel);
+fill('[data-day]',dateLabel.slice(0, -timeLabel.length).trim());
 fill('[data-time-label]',timeLabel);
 document.querySelector('time').dateTime=wedding.date;
 document.title=`${wedding.groom||'신랑'} ♥ ${wedding.bride||'신부'} · ${numericDate}`;
 document.querySelector('meta[property="og:title"]').content=`${wedding.groom||'신랑'} ♥ ${wedding.bride||'신부'} · 결혼합니다`;
-document.querySelector('meta[property="og:description"]').content=`${dateLabel} · ${wedding.venue||'우리의 첫 번째 모험에 초대합니다.'}`;
-$('.share-icon').addEventListener('click', () => $('#share-invitation').click());
+document.querySelector('meta[property="og:description"]').content=`${dateLabel} · ${wedding.venue||'저희 결혼식에 초대합니다.'}`;
 if(wedding.venue) {
   fill('[data-venue-short]',[wedding.venue,wedding.hall].filter(Boolean).join(' · '));
   $('#venue-name').textContent=wedding.venue;
@@ -101,7 +98,7 @@ googleCalendar.search = new URLSearchParams({
   action: 'TEMPLATE', text: `${wedding.groom} ♥ ${wedding.bride} 결혼식`,
   dates: `${calendarStamp(date)}/${calendarStamp(date.getTime() + 3600000)}`,
   ctz: 'Asia/Seoul', location: [wedding.venue, wedding.hall, wedding.address].filter(Boolean).join(' '),
-  details: '함께하는 첫 번째 모험에 초대합니다. https://generobam.github.io/marry/',
+  details: '저희 결혼식에 초대합니다. https://generobam.github.io/marry/',
 }).toString();
 $('#calendar-google').href = googleCalendar.href;
 $('#copy-address').addEventListener('click',()=>copyText(wedding.address,'예식장 주소를 복사했어요.'));
@@ -116,60 +113,21 @@ $('#share-invitation').addEventListener('click',async()=>{
 $('#share-dialog').addEventListener('click',event=>{if(event.target===$('#share-dialog'))$('#share-dialog').close();});
 startAlbum(album);
 startParticipation(wedding);
-startJourney(wedding.date);
-startRunner($('#runner'), wedding.date);
 
-// Scroll-linked motion uses native scrolling, including mobile Safari.
-const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-for (const block of document.querySelectorAll('.letter-intro h2, .letter > p')) {
-  const lines = []; let line = document.createElement('span');
-  line.className = 'story-line';
-  for (const node of [...block.childNodes]) {
-    if (node.nodeName === 'BR') { lines.push(line); line = document.createElement('span'); line.className = 'story-line'; }
-    else line.append(node);
-  }
-  lines.push(line); block.replaceChildren(...lines);
-}
-const motionNodes = [...document.querySelectorAll('.story-line, .letter-intro .eyebrow, .rings, .letter-sign, .album-heading, .day-intro, .calendar-wrap, .countdown-wrap, .location-layout > *, .attendance-section > *, .game-heading, .journey-panel, #guestbook, .footer')];
-const photoStory = document.querySelector('.opening');
-const portrait = document.querySelector('.cover');
-const bowPhoto = document.querySelector('.bow-photo');
-let bowReady = false;
-bowPhoto.decode().then(() => { bowReady = true; queueScrollStory(); }).catch(() => {});
-const clamp = value => Math.max(0, Math.min(1, value));
-let motionFrame = 0;
-function paintScrollStory() {
-  motionFrame = 0;
-  if (document.hidden || document.querySelector('dialog[open]')) return;
-  const reduced = motionPreference.matches;
-  document.documentElement.classList.toggle('scroll-story-active', !reduced);
-  const height = window.innerHeight;
-  // Read layout before writes. Individual translate does not affect normal flow.
-  const positions = motionNodes.map(node => node.getBoundingClientRect().top - (Number(node.dataset.motionShift) || 0));
-  const photoRect = photoStory.getBoundingClientRect();
-  motionNodes.forEach((node, index) => {
-    const progress = reduced || node.contains(document.activeElement) ? 1 : clamp((height * .94 - positions[index]) / (height * .28));
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const shift = (1 - eased) * 48;
-    node.dataset.motionShift = String(shift);
-    node.style.opacity = String(.12 + .88 * eased);
-    node.style.translate = `0 ${shift}px`;
+const menu = $('#menu');
+$('.menu-toggle').addEventListener('click', () => menu.showModal());
+menu.addEventListener('click', event => {
+  if (event.target === menu || event.target.closest('a')) menu.close();
+});
+
+// Keep navigation and all information available without animation.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('arrive');
+      reveal.unobserve(entry.target);
+    }
   });
-  const travel = Math.max(1, photoStory.offsetHeight - portrait.offsetHeight);
-  const progress = clamp(-photoRect.top / travel);
-  portrait.style.setProperty('--reveal', reduced ? '0' : String(progress));
-  const bow = clamp((progress - .28) / .38);
-  portrait.style.setProperty('--bow-progress', reduced || !bowReady ? '0' : String(bow * bow * (3 - 2 * bow)));
-  portrait.style.setProperty('--thanks-progress', String(reduced || !bowReady ? 0 : clamp((progress - .6) / .25)));
+  document.querySelectorAll('.display, .letter p, .theme img, .eyebrow').forEach(node => reveal.observe(node));
 }
-function queueScrollStory() {
-  if (!motionFrame) motionFrame = requestAnimationFrame(paintScrollStory);
-}
-window.addEventListener('scroll', queueScrollStory, { passive: true });
-window.addEventListener('resize', queueScrollStory, { passive: true });
-motionPreference.addEventListener('change', queueScrollStory);
-document.addEventListener('focusin', queueScrollStory);
-document.addEventListener('visibilitychange', queueScrollStory);
-document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('close', queueScrollStory));
-document.fonts.ready.then(queueScrollStory);
-queueScrollStory();

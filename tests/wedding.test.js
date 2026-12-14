@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { countdownTo, koreaDateParts, calendarCells, createCalendarEvent, weddingJourney } from '../date-utils.js';
-import { createRunnerState, obstaclesBetween, stepRunner, runnerSpeed, requestJump, RUN_SPEED } from '../runner-model.js';
+import { countdownTo, koreaDateParts, calendarCells, createCalendarEvent } from '../date-utils.js';
 import { wedding } from '../wedding-config.js';
 
 test('wedding time is 11 AM Korea, independent of visitor timezone',()=>{
@@ -25,39 +24,14 @@ test('ICS uses UTC time, escapes content and folds Korean UTF-8 lines',()=>{
   assert.match(event,/예식장\\, 2층\\; 정원/);
   for(const line of event.split('\r\n')) assert.ok(Buffer.byteLength(line)<=75);
 });
-test('the map follows real time and only reaches the goal at the wedding time',()=>{
-  const before=weddingJourney(wedding.date,Date.parse('2026-01-01T00:00:00Z'));
-  assert.equal(before.ratio,0);
-  const morning=weddingJourney(wedding.date,Date.parse('2027-06-12T00:00:00Z'));
-  assert.equal(morning.days,0); assert.equal(morning.arrived,false); assert.ok(morning.ratio<1);
-  const end=weddingJourney(wedding.date,Date.parse('2027-06-12T02:00:00Z'));
-  assert.equal(end.ratio,1);assert.equal(end.arrived,true);
-  assert.equal(weddingJourney(wedding.date,Date.parse('2028-01-01T00:00:00Z')).ratio,1);
-});
-test('D-day is based on Korean calendar days, including midnight boundaries',()=>{
-  assert.equal(weddingJourney(wedding.date,Date.parse('2027-06-11T14:59:59Z')).days,1);
-  assert.equal(weddingJourney(wedding.date,Date.parse('2027-06-11T15:00:00Z')).days,0);
-});
-test('running continues past the former finish line; obstacles keep appearing',()=>{
-  const state=createRunnerState();
-  for(let i=0;i<120*60;i++)stepRunner(state,1/60);
-  assert.ok(state.distance>7000);assert.ok(state.hits>3);
-  const ahead=obstaclesBetween(state.distance,state.distance+1000);
-  assert.ok(ahead.length>=2);assert.ok(ahead.every(item=>item.x>=state.distance));
-});
-test('an actual ground collision slows both runners, once, then recovers',()=>{
-  const state=createRunnerState();state.distance=520;
-  for(let i=0;i<60;i++)stepRunner(state,1/60);
-  assert.equal(state.hits,1);assert.ok(runnerSpeed(state)<RUN_SPEED*.7);
-  for(let i=0;i<150;i++)stepRunner(state,1/60);
-  assert.equal(state.hits,1);assert.equal(runnerSpeed(state),RUN_SPEED);
-});
-test('manual jumping clears a collision; automatic jumps clear the first obstacle',()=>{
-  const state=createRunnerState();
-  for(let i=0;i<240;i++)stepRunner(state,1/60);
-  assert.equal(state.hits,0);
-  // Both characters are airborne when their hitboxes cross the rock.
-  state.distance=500;requestJump(state);
-  for(let i=0;i<150;i++)stepRunner(state,1/60);
-  assert.equal(state.hits,0);
+
+test('the invitation links to the schedule, venue and reply without game assets', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const source = file => readFile(new URL('../' + file, import.meta.url), 'utf8');
+  const html = await source('index.html');
+  for (const target of ['invitation', 'wedding-day', 'location', 'attendance', 'guestbook']) {
+    assert.ok(html.includes(`id="${target}"`));
+    assert.ok(html.includes(`href="#${target}"`));
+  }
+  assert.doesNotMatch(html + await source('app.js') + await source('scripts/build.mjs'), /<canvas|runner\.js|journey\.js|pixel-art\.js|모험/);
 });

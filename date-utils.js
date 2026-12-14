@@ -9,19 +9,6 @@ export function koreaDateParts(date) {
   return Object.fromEntries(parts.filter(part => part.type !== 'literal').map(part => [part.type, Number(part.value)]));
 }
 
-export function weddingJourney(target, now = Date.now()) {
-  const end = new Date(target).getTime();
-  const start = new Date(end);
-  start.setUTCFullYear(start.getUTCFullYear() - 1);
-  const ratio = Math.max(0, Math.min(1, (now - start.getTime()) / (end - start.getTime())));
-  const localDay = value => {
-    const { year, month, day } = koreaDateParts(value);
-    return Date.UTC(year, month - 1, day);
-  };
-  const days = Math.max(0, Math.round((localDay(end) - localDay(now)) / 86400000));
-  return { ratio, days, arrived: now >= end, start: start.getTime() };
-}
-
 export function calendarCells(year, month) {
   const offset = new Date(Date.UTC(year, month - 1, 1)).getUTCDay();
   const length = new Date(Date.UTC(year, month, 0)).getUTCDate();
@@ -41,7 +28,7 @@ export function createCalendarEvent(config, now = new Date()) {
   const end = new Date(start.getTime() + 60 * 60 * 1000);
   const title = `${config.groom || '신랑'} ♥ ${config.bride || '신부'} 결혼식`;
   const location = [config.venue, config.hall, config.address].filter(Boolean).join(' ');
-  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Our Little Adventure//Wedding//KO', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:wedding-${start.getTime()}@our-little-adventure`, `DTSTAMP:${stamp(now)}`, `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`, `SUMMARY:${escapeICS(title)}`, `LOCATION:${escapeICS(location)}`, 'DESCRIPTION:함께하는 첫 번째 모험에 초대합니다.', 'END:VEVENT', 'END:VCALENDAR'];
+  const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wedding Invitation//Wedding//KO', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:wedding-${start.getTime()}@our-little-adventure`, `DTSTAMP:${stamp(now)}`, `DTSTART:${stamp(start)}`, `DTEND:${stamp(end)}`, `SUMMARY:${escapeICS(title)}`, `LOCATION:${escapeICS(location)}`, 'DESCRIPTION:저희 결혼식에 초대합니다.', 'END:VEVENT', 'END:VCALENDAR'];
   // RFC 5545: fold at 75 UTF-8 octets, never in the middle of a Korean character.
   return lines.map(line => {
     let folded = ''; let bytes = 0;
