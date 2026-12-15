@@ -1,6 +1,6 @@
 import { configured, request } from './participation-api.js';
 
-export function startAlbum(items) {
+export function startAlbum(items, profiles = {}) {
   const grid = document.querySelector('#album-grid');
   const dialog = document.querySelector('#album-dialog');
   const viewport = document.querySelector('#album-viewport');
@@ -10,10 +10,11 @@ export function startAlbum(items) {
   const caption = document.querySelector('#album-caption');
   const count = document.querySelector('#album-count');
   const feedback = document.querySelector('#album-feedback');
-  const entries = items.filter(item => ['image', 'video'].includes(item.type) && item.src);
+  const gallery = items.filter(item => ['image', 'video'].includes(item.type) && item.src);
+  let entries = gallery;
   let active = 0; let generation = 0; let opener; let scrollPosition = 0; let touchStart = null;
-  grid.dataset.count = String(entries.length);
-  document.querySelector('#album-empty').hidden = entries.length > 0;
+  grid.dataset.count = String(gallery.length);
+  document.querySelector('#album-empty').hidden = gallery.length > 0;
 
   function stopMedia() {
     viewport.querySelectorAll('video').forEach(video => {
@@ -59,7 +60,8 @@ export function startAlbum(items) {
     }
     media.src = item.src; viewport.append(media);
   }
-  function open(index, button) {
+  function open(index, button, collection = gallery) {
+    entries = collection;
     opener = button; scrollPosition = window.scrollY;
     document.body.style.setProperty('--album-scroll-top', `${-scrollPosition}px`);
     document.body.classList.add('album-open');
@@ -84,7 +86,23 @@ export function startAlbum(items) {
     badge.textContent = item.type === 'video' ? '▷ 영상' : '＋ 크게 보기';
     button.append(preview, label, badge); button.addEventListener('click', () => open(index, button)); grid.append(button);
   }
-  entries.forEach(appendItem);
+  gallery.forEach(appendItem);
+  for (const [role, profile] of Object.entries(profiles)) {
+    const container = document.querySelector(`[data-photos="${role}"]`);
+    const photos = profile.photos.map(([src, alt]) => ({ type:'image', src, alt, caption:alt + ' · AI 화보' }));
+    photos.forEach((item, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', item.alt + ' 크게 보기');
+      const image = new Image();
+      image.loading = 'lazy';
+      image.alt = item.alt;
+      image.src = item.src;
+      button.append(image);
+      button.addEventListener('click', () => open(index, button, photos));
+      container.append(button);
+    });
+  }
   let loading = false; let nextOffset = 0;
   const loadedIds = new Set();
   const loadStatus = document.querySelector('#album-load-status');
@@ -99,7 +117,7 @@ export function startAlbum(items) {
         const page = await request(`/album?offset=${nextOffset}`);
         for (const item of page.items) {
           if (loadedIds.has(item.id)) continue;
-          loadedIds.add(item.id); entries.push(item); appendItem(item, entries.length - 1);
+          loadedIds.add(item.id); gallery.push(item); appendItem(item, gallery.length - 1);
         }
         nextOffset += page.items.length; more = page.more && page.items.length > 0;
       }
@@ -107,8 +125,8 @@ export function startAlbum(items) {
     } catch {
       loadStatus.textContent = '추가 사진을 불러오지 못했어요. 다시 시도해 주세요.'; retry.hidden = false;
     } finally {
-      loading = false; grid.dataset.count = String(entries.length);
-      document.querySelector('#album-empty').hidden = entries.length > 0;
+      loading = false; grid.dataset.count = String(gallery.length);
+      document.querySelector('#album-empty').hidden = gallery.length > 0;
       previous.disabled = next.disabled = entries.length < 2;
       if (dialog.open) count.textContent = `${active + 1} / ${entries.length}`;
     }

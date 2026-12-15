@@ -111,7 +111,11 @@ $('#share-invitation').addEventListener('click',async()=>{
   await copyText(url.href,'청첩장 링크를 복사했어요.');
 });
 $('#share-dialog').addEventListener('click',event=>{if(event.target===$('#share-dialog'))$('#share-dialog').close();});
-startAlbum(album);
+for (const [role, profile] of Object.entries(wedding.profiles)) {
+  fill(`[data-english="${role}"]`, profile.english);
+  fill(`[data-bio="${role}"]`, profile.bio);
+}
+startAlbum(album, wedding.profiles);
 startParticipation(wedding);
 
 const menu = $('#menu');

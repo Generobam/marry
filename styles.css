@@ -304,9 +304,7 @@ body:has(#menu[open]) { overflow:hidden; }
 .theme p { margin-top:50px; }
 .wedding .album-section { border:0; padding-top:0; }
 .wedding .album-heading { display:block; }
-.wedding .album-heading p { display:flex; justify-content:space-between; padding:14px 0; border-top:1px solid; font:300 24px var(--font-display); }
 .album-heading .display { margin-bottom:50px; }
-.album-heading strong { font:400 19px var(--font-body); }
 .wedding .album-item { border:none; background:none; }
 .wedding .album-item-caption { text-align:left; padding:12px 0; }
 .wedding .album-grid:not([data-count="1"]) { grid-template-columns:1.1fr 1fr; gap:clamp(14px,4vw,60px); }
@@ -339,10 +337,58 @@ body:has(#menu[open]) { overflow:hidden; }
   .theme .display { margin:38px 0 0; }
   .theme p { margin:28px 0 0 6vw; }
   .wedding .display { font-size:clamp(42px,12vw,70px); }
-  .wedding .album-heading p { text-align:left; }
   .wedding .album-item-caption { font-size:13px; }
 }
 @media (prefers-reduced-motion:no-preference) {
   .arrive { animation:appear .65s both; }
   @keyframes appear { from { opacity:0; transform:translateY(16px); } }
+}
+
+/* Four photographs per profile, with the groom's composition reflected. */
+.profiles { padding-block:clamp(30px,5vw,90px) clamp(96px,14vw,210px); }
+.wedding .profiles .display {
+  font-size:clamp(44px,9.1vw,142px); line-height:1; text-align:center;
+  margin-bottom:16px;
+}
+.editorial-credit { text-align:center; font-size:12px; color:#716b61; margin-bottom:clamp(48px,7vw,120px); }
+.profiles .display i { margin:0 .06em 0 0; }
+.profile {
+  display:grid; grid-template-columns:56% 34%; gap:10%; align-items:center;
+}
+.profile + .profile { margin-top:clamp(96px,13vw,195px); grid-template-columns:34% 56%; }
+.profile.groom .profile-photos { grid-column:2; grid-row:1; }
+.profile-photos {
+  display:grid; grid-template-columns:43% 37%; column-gap:20%;
+  align-items:end; row-gap:clamp(32px,6vw,110px);
+}
+.groom .profile-photos { grid-template-columns:37% 43%; }
+.profile-photos button {
+  position:relative; display:block; width:100%; padding:0; border:0; background:#eeece7;
+  aspect-ratio:3/4; overflow:hidden; align-self:end; cursor:zoom-in;
+}
+.profile-photos button:nth-child(2) { aspect-ratio:4/3; }
+.profile-photos button:nth-child(3) { aspect-ratio:2/1; align-self:start; }
+.profile-photos button:nth-child(4) { aspect-ratio:1; align-self:start; }
+.groom .profile-photos button:nth-child(odd) { grid-column:2; }
+.groom .profile-photos button:nth-child(2) { grid-area:1/1; }
+.groom .profile-photos button:nth-child(4) { grid-area:2/1; }
+.profile-photos img { display:block; width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+.profile-copy { padding-top:12%; }
+.profile-copy h3 { font:400 clamp(45px,5.6vw,86px)/1 var(--font-display); letter-spacing:-.065em; }
+.profile-copy h3 small { font:400 16px/1.4 var(--font-body); letter-spacing:-.04em; margin-left:12px; white-space:nowrap; }
+.profile-copy .role { font:400 14px var(--font-display); margin-bottom:14px; }
+.profile-copy .bio { font:400 clamp(16px,1.26vw,19px)/2 "Gowun Batang","Noto Serif CJK KR",serif; margin:36px 0 0; word-break:keep-all; white-space:pre-line; }
+@media(max-width:800px) {
+  .wedding .profiles .display { font-size:clamp(46px,13.2vw,86px); }
+  .profile,.profile + .profile { display:block; max-width:480px; margin-inline:auto; }
+  .profile-photos { margin-inline:3%; row-gap:clamp(36px,14vw,75px); }
+  .profile-copy { padding:0 2%; margin-top:-3%; }
+  .profile-copy h3 { font-size:clamp(47px,14vw,75px); }
+  .profile-copy .bio { margin-top:25px; }
+  .groom .profile-copy { margin-top:8%; }
+  #menu { max-height:90svh; overflow:auto; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .profile-photos img { transition:transform .55s ease; }
+  .profile-photos button:hover img { transform:scale(1.05); }
 }

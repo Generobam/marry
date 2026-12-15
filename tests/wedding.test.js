@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { countdownTo, koreaDateParts, calendarCells, createCalendarEvent } from '../date-utils.js';
@@ -34,4 +35,19 @@ test('the invitation links to the schedule, venue and reply without game assets'
     assert.ok(html.includes(`href="#${target}"`));
   }
   assert.doesNotMatch(html + await source('app.js') + await source('scripts/build.mjs'), /<canvas|runner\.js|journey\.js|pixel-art\.js|모험/);
+});
+
+test('both introductions have four distinct, captioned photos', () => {
+  const sources = new Set();
+  for (const role of ['bride', 'groom']) {
+    const profile = wedding.profiles[role];
+    assert.ok(profile.bio.trim() && profile.english.trim());
+    assert.equal(profile.photos.length, 4);
+    for (const [src, alt] of profile.photos) {
+      assert.ok(alt.trim());
+      assert.ok(existsSync(new URL('../' + src, import.meta.url)), src);
+      sources.add(src);
+    }
+  }
+  assert.equal(sources.size, 8);
 });

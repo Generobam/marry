@@ -16,9 +16,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261214-ceremony">
+  <link rel="stylesheet" href="./styles.css?v=20261214-portraits">
   <link rel="stylesheet" href="./participation.css">
-  <script type="module" src="./app.js?v=20261214-ceremony"></script>
+  <script type="module" src="./app.js?v=20261214-portraits"></script>
 </head>
 <body class="wedding">
   <a class="skip-link" href="#invitation">초대글로 바로가기</a>
@@ -54,7 +54,8 @@
       <form method="dialog"><button aria-label="메뉴 닫기">CLOSE　×</button></form>
       <nav>
         <a href="#invitation">Message <small>초대글</small></a>
-        <a href="#album">Bride and Groom <small>사진첩</small></a>
+        <a href="#profiles">Bride and Groom <small>두 사람</small></a>
+        <a href="#album">Gallery <small>사진첩</small></a>
         <a href="#wedding-day">Information <small>예식 일정</small></a>
         <a href="#location">Place <small>오시는 길</small></a>
         <a href="#attendance">Your Reply <small>참석 여부</small></a>
@@ -81,12 +82,28 @@
       <div><h2 class="display" lang="en">Share<br>The <i>Joy</i></h2>
       <p>반가운 사람들과 한자리에 앉아<br>오래 못 나눈 안부를 묻는 날.<br>그런 하루를 여러분과 함께하고 싶습니다.</p></div>
     </section>
+    <section id="profiles" class="profiles shell" aria-labelledby="profiles-title">
+      <h2 class="display" id="profiles-title">Bride <i>and</i> Groom</h2>
+      <p class="editorial-credit">AI로 연출한 웨딩 화보</p>
+      <article class="profile bride" aria-labelledby="bride-title">
+        <div class="profile-photos" data-photos="bride"></div>
+        <div class="profile-copy">
+          <p class="role">Bride　/　신부</p>
+          <h3 id="bride-title"><span data-english="bride">Jiyeon</span><small data-bride>이지연</small></h3>
+          <p class="bio" data-bio="bride"></p>
+        </div>
+      </article>
+      <article class="profile groom" aria-labelledby="groom-title">
+        <div class="profile-photos" data-photos="groom"></div>
+        <div class="profile-copy">
+          <p class="role">Groom　/　신랑</p>
+          <h3 id="groom-title"><span data-english="groom">Jiseong</span><small data-groom>노지성</small></h3>
+          <p class="bio" data-bio="groom"></p>
+        </div>
+      </article>
+    </section>
     <section id="album" class="album-section shell section-pad" aria-labelledby="album-title">
-      <div class="album-heading">
-        <h2 id="album-title" class="display">Bride <i>and</i> Groom</h2>
-        <p><span>Bride</span> <strong data-bride>이지연</strong></p>
-        <p><span>Groom</span> <strong data-groom>노지성</strong></p>
-      </div>
+      <div class="album-heading"><h2 class="display" id="album-title">Our <i>Gallery</i></h2></div>
       <div class="album-grid" id="album-grid"></div>
       <p id="album-load-status" class="small-note" role="status" hidden></p>
       <button id="album-retry" class="text-button" type="button" hidden>사진 다시 불러오기</button>

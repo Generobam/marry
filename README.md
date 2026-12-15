@@ -9,6 +9,7 @@ PC와 모바일에서 사진과 초대 문구를 다르게 배치하는 반응�
 
 예식장 주소: 서울특별시 강남구 논현로 645. 주소 확인 출처: [강남구 관광안내 책자](https://visitgangnam.net/images/guidebooks/gangnam-guide-2025.pdf).
 
+- 두 사람의 영문 이름, 소개글과 화보 네 장씩은 `wedding-config.js`의 `profiles`에서 수정합니다. 현재 소개 화보는 AI로 제작했으며 기존 사진첩과 분리되어 있습니다.
 - 날짜를 바꾸면 달력·디데이·일정 저장이 함께 갱신됩니다.
 - 링크 미리보기는 JavaScript를 실행하지 않는 서비스가 많으므로 `index.html`의 title, description, Open Graph 문구와 기본 날짜도 함께 수정하세요.
 - 디자인 색상과 글꼴은 `tokens.css`에 모았습니다.
