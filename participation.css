@@ -2,10 +2,6 @@
  * Garden letter extensions · existing tokens · clear form states and private responses */
 .section-copy { font-size: var(--text-sm); color: var(--color-muted); line-height: 2; margin-top: var(--space-md); }
 .small-note { font-size: var(--text-xs); color: var(--color-muted); line-height: 1.9; margin-top: var(--space-md); }
-.attendance-section { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl); border-bottom: var(--rule); }
-.attendance-section h2, .section-heading h2, .guestbook-heading h2 { margin-top: var(--space-md); }
-.attendance-action { text-align: center; flex-shrink: 0; }
-.heart-section { border-top: var(--rule); }
 .section-heading { text-align: center; }
 .couple-contacts { max-width: 640px; margin: var(--space-xl) auto; }
 .contact-row { display: flex; align-items: center; gap: 10px; padding-block: var(--space-md); border-bottom: var(--rule); }
@@ -19,7 +15,6 @@
 .account-content { padding: 8px 4px 24px; font-size: var(--text-sm); }
 .account-number { font-size: var(--text-lg); margin-block: 8px 18px; font-variant-numeric: tabular-nums; }
 #example-details-note { text-align: center; max-width: 640px; margin-inline: auto; color: var(--color-rose); }
-.guestbook-heading { display: flex; justify-content: space-between; align-items: end; gap: var(--space-lg); }
 .guestbook-status { font-size: var(--text-sm); color: var(--color-muted); text-align: center; margin-block: var(--space-xl); }
 .guestbook-status:empty { display: none; }
 .guestbook-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--space-lg); margin-top: var(--space-xl); }
@@ -71,12 +66,7 @@ form[aria-busy=true] { cursor: progress; }
 .admin-summary { background: var(--color-paper-2); padding: 18px; white-space: pre-line; }
 .admin-photo { max-width: 240px; max-height: 180px; display: block; object-fit: contain; margin-top: 12px; }
 @media(max-width:768px) {
-  .attendance-section { display: block; text-align: center; }
-  .attendance-action { margin-top: 24px; }
   .guestbook-list { grid-template-columns: minmax(0,1fr); }
-  .guestbook-heading { display: block; text-align: center; }
-  .guestbook-heading > button { margin-top: 24px; }
-  .guestbook-section > .section-copy { text-align: center; }
 }
 @media(max-width:375px) {
   .participation-dialog { padding: 18px; }

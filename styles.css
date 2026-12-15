@@ -386,63 +386,79 @@ body:has(#menu[open]) { overflow:hidden; }
 .scene > img { display:block; width:100%; height:100%; object-fit:cover; }
 .steps { height:min(72vw,96svh); min-height:48vw; margin-bottom:6vw; }
 .steps img { object-position:50% 84%; }
-.reply-scene { height:45vw; }
-.reply-scene img { object-position:52% 65%; }
-.reply-scene svg { position:absolute; inset:auto 0 -1px; width:100%; height:50%; fill:var(--color-paper); }
-#attendance .attendance-section { position:relative; margin-top:-5vw; padding-top:0; text-align:left; align-items:end; }
-#attendance .display { font-size:clamp(54px,7.1vw,116px); }
-#attendance i { margin-left:0; }
-#attendance h2 { font:400 clamp(17px,1.6vw,25px)/1.6 "Gowun Batang",serif; margin:24px 0 40px; }
-#attendance .section-copy { word-break:keep-all; line-height:2; }
-.farewell {
-  display:flex; flex-direction:column; align-items:end; text-align:right;
-  padding:clamp(88px,8vw,160px) 7% 5%; min-height:max(100svh,66vw);
-  isolation:isolate; color:white; font-family:var(--font-display);
-}
-.farewell > img,.farewell::before { position:absolute; inset:0; z-index:-2; object-position:42% 74%; }
-.farewell::before {
-  content:""; z-index:-1;
-  background:linear-gradient(270deg,#0b1016af,transparent 55%),linear-gradient(0deg,#10171c75,transparent 18%);
-}
-.farewell .mast { position:absolute; left:2%; color:var(--color-ink); gap:1vw; }
-.farewell .mast a { width:17vw; padding:0 1.6vw; font-size:clamp(12px,1.25vw,21px); min-height:max(44px,3.9vw); }
-.farewell .respond { margin-left:auto; }
-.farewell-title a { display:block; font-size:clamp(54px,7vw,160px); line-height:.96; font-weight:500; letter-spacing:-.055em; }
-.farewell-title a span { font-weight:300; }
-.farewell-title p,.gratitude p { margin-top:2vw; line-height:1.8; font-size:clamp(14px,1.25vw,22px); }
-.gratitude { margin:7vw 0; }
-.gratitude h2 { color:inherit; font:400 clamp(25px,2.75vw,60px)/1.1 var(--font-display); }
-.gratitude .text-button { color:white; border-color:currentColor; margin-top:2vw; }
-.back-home { margin-top:auto; padding:14px 0; }
 @media(max-width:800px) {
   .steps { height:min(134vw,94svh); min-height:76vw; margin-bottom:16vw; }
-  .reply-scene { height:88vw; }
-  .reply-scene img { object-position:55% center; }
-  .reply-scene svg { height:35%; }
-  #attendance .attendance-section { display:block; padding-inline:8%; }
-  #attendance .attendance-action { text-align:left; margin-top:30px; }
-  #attendance h2 { margin:16px 0 25px; }
-  .farewell { min-height:max(100svh,160vw,690px); padding:11vw 7% 4vw; }
-  .farewell > img { object-position:36% 65%; }
-  .farewell::before { background:linear-gradient(180deg,#0b1116b8, #0b111680 42%,transparent 58%,transparent 80%,#0b11169c); }
-  .farewell-title a { font-size:13vw; }
-  .gratitude { margin:6vw 0 0; }
-  .gratitude .text-button { margin-top:0; }
-}
-@media (prefers-reduced-motion:no-preference) and (max-width:800px) {
-  .gratitude.arrive { animation-duration:1s; }
 }
 @supports (animation-timeline:view()) {
   @media (prefers-reduced-motion:no-preference) {
     .scene { view-timeline-name:--scene; }
-    .scene > img,.reply-scene svg,.steps {
+    .scene > img,.steps {
       animation:drift linear both;
       animation-timeline:--scene;
     }
     .steps { animation-name:unfold; animation-range:entry 0% entry 85%; }
-    .reply-scene svg { animation-name:sweep; animation-range:entry 15% cover 70%; }
     @keyframes unfold { from { clip-path:inset(0 14%); } to { clip-path:inset(0); } }
     @keyframes drift { from { transform:scale(1.09) translateY(-3%); } to { transform:scale(1.09) translateY(3%); } }
-    @keyframes sweep { from { transform:translateY(42%); } to { transform:translateY(0); } }
+  }
+}
+
+/* Reply postcard and correspondence */
+#attendance,#heart,#guestbook,#thanks { --ink:#294c40; }
+.postcard { display:grid; grid-template-columns:46% 54%; background:#faf8f1; box-shadow:0 14px 45px #392e1312; border:1px solid #dedcd1; }
+.postcard-photo { position:relative; overflow:hidden; }
+.postcard-photo img { position:absolute; width:100%; height:100%; object-fit:cover; object-position:61% center; }
+.postcard-photo p { position:absolute; inset:auto 0 0; padding:22% 7% 5%; color:white; background:linear-gradient(transparent,#291d0b80); font:400 clamp(44px,5vw,76px)/1 var(--script); }
+.reply-copy { position:relative; padding:clamp(145px,12vw,178px) 9% 10%; }
+.postmark { position:absolute; top:6%; right:7%; color:var(--ink); }
+.postmark img { display:block; width:82px; height:98px; object-fit:cover; border:6px solid white; outline:1px dashed #bfbcae; rotate:6deg; }
+.postmark span { position:absolute; right:72%; bottom:-5%; display:grid; align-content:center; border:1px solid; outline:1px solid; outline-offset:-5px; width:84px; aspect-ratio:1; border-radius:50%; text-align:center; font:10px/1.8 var(--font-display); letter-spacing:.09em; rotate:-16deg; }
+.postmark b { font-weight:500; border-block:1px solid; letter-spacing:0; background:#faf8f180; }
+#attendance .display,#heart .display,#guestbook .display { font-size:clamp(50px,5.3vw,78px); color:var(--ink); }
+#attendance i { margin:0 .04em 0 0; }
+#attendance h2,#heart h2,#guestbook h2 { margin-top:24px; font:500 21px/1.5 var(--font-body); }
+.reply-copy .button { margin-top:32px; width:100%; justify-content:space-between; background:var(--ink); padding-block:15px; }
+.reply-copy .button:hover { background:#173128; }
+.reply-copy .section-copy,.letterbox .section-copy { word-break:keep-all; }
+#heart { display:grid; grid-template-columns:44% 50%; justify-content:space-between; align-items:center; padding-block:clamp(90px,11vw,160px); }
+#heart .couple-contacts { margin-top:0; margin-bottom:12px; }
+#heart #example-details-note { text-align:left; }
+#guestbook { border-top:1px solid #ccd4cb; }
+.letterbox { text-align:center; }
+.letterbox svg { color:var(--ink); rotate:-9deg; margin-bottom:28px; }
+#guestbook .display { font-size:clamp(60px,8vw,118px); }
+.letterbox .text-button { margin-top:26px; border-color:currentColor; color:var(--ink); }
+#guestbook .guest-letter { border-top:0; background:#fff; box-shadow:0 6px 22px #29261c09; }
+#guestbook .guest-letter-message { font-family:"Gowun Batang",serif; }
+.pond { position:relative; width:min(94%,1650px); margin:auto; }
+.pond img { display:block; width:100%; height:auto; }
+.pond figcaption { position:absolute; bottom:0; right:0; padding:8px 14px; background:var(--color-paper); font-size:11px; }
+.gratitude,#thanks nav { display:flex; justify-content:space-between; align-items:center; gap:22px; }
+.gratitude { padding-block:clamp(68px,8vw,130px); }
+.gratitude p { color:var(--ink); font:400 clamp(66px,8.5vw,124px)/.95 var(--script); }
+.gratitude div { font:16px/2.2 "Gowun Batang",serif; text-align:right; }
+#thanks nav { padding:20px 0 32px; border-top:var(--rule); font-size:14px; }
+#thanks nav button { margin-right:auto; border:none; }
+#thanks nav a { padding-block:10px; }
+@media(max-width:800px) {
+  .postcard,#heart { display:block; }
+  .postcard-photo { height:clamp(170px,52vw,320px); }
+  .reply-copy { padding:74px 7% 34px; }
+  .postmark { top:-37px; }
+  .postmark img { width:64px; height:76px; }
+  .postmark span { width:71px; font-size:9px; background:#faf8f1; }
+  #attendance .section-copy { font-size:14px; }
+  #attendance .display,#heart .display { font-size:clamp(48px,13vw,74px); }
+  #heart .couple-contacts { margin-top:32px; }
+  .pond { width:100%; }
+  .pond img { aspect-ratio:4/5; object-fit:cover; object-position:55% center; }
+  .gratitude { display:block; }
+  .gratitude p { font-size:clamp(56px,15vw,92px); }
+  .gratitude div { margin-top:24px; font-size:15px; }
+  #thanks nav,#thanks nav button { font-size:13px; gap:12px; }
+}
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    .pond { animation:open-letter linear both; animation-timeline:view(); animation-range:entry 0% entry 85%; }
+    @keyframes open-letter { from { clip-path:inset(0 16% 0 16% round 50% 50% 0 0); } to { clip-path:inset(0 round 0); } }
   }
 }
