@@ -133,5 +133,5 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       reveal.unobserve(entry.target);
     }
   });
-  document.querySelectorAll('.display, .letter p, .theme img, .eyebrow').forEach(node => reveal.observe(node));
+  document.querySelectorAll('.display, .letter p, .theme img, .eyebrow, .farewell-title, .gratitude, .profile-copy, .profile-photos button').forEach(node => reveal.observe(node));
 }
