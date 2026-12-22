@@ -40,6 +40,10 @@ GitHub 저장소 Settings → Pages → Source를 **GitHub Actions**로 설정�
 
 표지의 건축 풍경과 반지, 테이블은 AI로 만든 연출 이미지입니다. 실제 예식장 안내는 wedding-config.js에서 관리합니다. 영문 서체 Stack Sans Headline 및 Italianno의 라이선스는 assets/fonts에 있습니다.
 
+### 스크롤 연출
+
+`scroll-motion.js`가 스크롤 진행도를 CSS 변수로 전달하고, 움직임의 모양과 세기는 `styles.css`의 `Scroll story` 구역에서 정합니다. 기기에서 ‘동작 줄이기’를 켜면 모든 연출이 꺼지고 완성된 화면이 바로 보입니다.
+
 ## 사진·영상 앨범
 
 [관리자 화면](https://generobam.github.io/marry/admin.html)의 **청첩장 사진첩**에서 사진·영상을 선택하고 설명을 적은 뒤 **청첩장에 게시하기**를 누르세요. 추가 배포 없이 방문자가 청첩장을 새로 열면 사진첩에 표시됩니다. 사진은 JPG/PNG/WEBP 최대 8MB, 영상은 MP4/WEBM 최대 50MB입니다. 관리자만 게시·설명 수정·삭제할 수 있으며 게시된 파일은 공개됩니다. 하객 사진 업로드 기능은 없습니다.

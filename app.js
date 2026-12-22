@@ -3,6 +3,7 @@ import { countdownTo, koreaDateParts, calendarCells } from './date-utils.js';
 import { startAlbum } from './album.js';
 import { album } from './album-config.js';
 import { startParticipation } from './participation.js';
+import { startScrollMotion } from './scroll-motion.js';
 
 const $ = selector => document.querySelector(selector);
 const fill = (selector, value) => document.querySelectorAll(selector).forEach(node => { node.textContent=value; });
@@ -63,7 +64,7 @@ for(let i=0;i<cells.length;i+=7) {
   cells.slice(i,i+7).forEach(value=>{
     const cell=document.createElement('td');
     if(value!==null) {
-      const label=document.createElement('span');label.textContent=value;cell.append(label);
+      const label=document.createElement('span');label.textContent=value;label.style.setProperty('--date',value);cell.append(label);
       if(value===day) {cell.className='wedding-date';cell.setAttribute('aria-label',`${month}월 ${day}일 결혼식`);}
     }
     row.append(cell);
@@ -133,5 +134,14 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       reveal.unobserve(entry.target);
     }
   });
-  document.querySelectorAll('.display, .letter p, .theme img, .eyebrow, .postmark, .gratitude, .profile-copy, .profile-photos button').forEach(node => reveal.observe(node));
+  document.querySelectorAll('.display:not(#profiles-title), .eyebrow, .gratitude, .profile-copy, .profile-photos button').forEach(node => reveal.observe(node));
+  // Uploaded photos and guest letters arrive after the page has loaded.
+  const added = new MutationObserver(changes => {
+    for (const change of changes) for (const node of change.addedNodes) if (node.nodeType === Node.ELEMENT_NODE) reveal.observe(node);
+  });
+  for (const list of document.querySelectorAll('#album-grid, #guestbook-list')) {
+    [...list.children].forEach(node => reveal.observe(node));
+    added.observe(list, { childList: true });
+  }
 }
+startScrollMotion();
