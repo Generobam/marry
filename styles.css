@@ -290,7 +290,8 @@ body:has(#menu[open]) { overflow:hidden; }
 .wedding .letter p { margin:0 0 1.6em; }
 .letter-sign { justify-content:flex-start; }
 .theme { padding-top:0; align-items:center; }
-.theme img { width:100%; height:auto; aspect-ratio:1; object-fit:cover; }
+.theme-photo { overflow:hidden; }
+.theme img { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; }
 .theme p { margin-top:50px; }
 .wedding .album-section { border:0; padding-top:0; }
 .wedding .album-heading { display:block; }
@@ -382,26 +383,13 @@ body:has(#menu[open]) { overflow:hidden; }
 }
 
 /* Full-width portraits between chapters */
-.scene { position:relative; overflow:hidden; }
+.steps .scene { height:100%; overflow:hidden; }
 .scene > img { display:block; width:100%; height:100%; object-fit:cover; }
 .steps { height:min(72vw,96svh); min-height:48vw; margin-bottom:6vw; }
 .steps img { object-position:50% 84%; }
 @media(max-width:800px) {
   .steps { height:min(134vw,94svh); min-height:76vw; margin-bottom:16vw; }
 }
-@supports (animation-timeline:view()) {
-  @media (prefers-reduced-motion:no-preference) {
-    .scene { view-timeline-name:--scene; }
-    .scene > img,.steps {
-      animation:drift linear both;
-      animation-timeline:--scene;
-    }
-    .steps { animation-name:unfold; animation-range:entry 0% entry 85%; }
-    @keyframes unfold { from { clip-path:inset(0 14%); } to { clip-path:inset(0); } }
-    @keyframes drift { from { transform:scale(1.09) translateY(-3%); } to { transform:scale(1.09) translateY(3%); } }
-  }
-}
-
 /* Reply postcard and correspondence */
 #attendance,#heart,#guestbook,#thanks { --ink:#294c40; }
 .postcard { display:grid; grid-template-columns:46% 54%; background:#faf8f1; box-shadow:0 14px 45px #392e1312; border:1px solid #dedcd1; }
@@ -456,9 +444,77 @@ body:has(#menu[open]) { overflow:hidden; }
   .gratitude div { margin-top:24px; font-size:15px; }
   #thanks nav,#thanks nav button { font-size:13px; gap:12px; }
 }
-@supports (animation-timeline:view()) {
-  @media (prefers-reduced-motion:no-preference) {
-    .pond { animation:open-letter linear both; animation-timeline:view(); animation-range:entry 0% entry 85%; }
-    @keyframes open-letter { from { clip-path:inset(0 16% 0 16% round 50% 50% 0 0); } to { clip-path:inset(0 round 0); } }
-  }
+
+/* Scroll story · scroll-motion.js writes the progress variables used below. */
+@media (prefers-reduced-motion:no-preference) {
+  /* The staircase pins while its frame opens. Kept outside .scroll-motion so deep links never shift. */
+  .steps { height:190vh; height:190lvh; min-height:0; }
+  .steps .scene { position:sticky; top:0; height:100vh; height:100lvh; }
+}
+.scroll-motion .cover .portrait { translate:0 calc(var(--leave,0) * -5cqw); }
+.scroll-motion .cover .detail { translate:0 calc(var(--leave,0) * 2.6cqw); }
+.scroll-motion .landscape img { scale:calc(1 + var(--leave,0) * .16); transform-origin:42% 100%; }
+
+.scroll-motion .ink-line { opacity:calc(.16 + var(--ink-in,1) * .84); }
+
+.scroll-motion .theme-photo { clip-path:inset(calc((1 - var(--open,1)) * 24%) calc((1 - var(--open,1)) * 14%)); }
+.scroll-motion .theme-photo img { scale:calc(1.18 - var(--open,1) * .18); }
+
+.scroll-motion .steps .scene { clip-path:inset(calc((1 - var(--open,1)) * 15%) calc((1 - var(--open,1)) * 31%)); }
+.scroll-motion .steps img { scale:calc(1.22 - var(--open,1) * .22); transform-origin:50% 72%; }
+
+.profiles .display > span { display:inline-block; }
+.scroll-motion .profiles .display > span:first-child { translate:calc((1 - var(--meet,1)) * -13vw) 0; }
+.scroll-motion .profiles .display > span:last-child { translate:calc((1 - var(--meet,1)) * 13vw) 0; }
+.scroll-motion .profiles .display i { opacity:clamp(0, var(--meet,1) * 2.5 - 1.5, 1); }
+.scroll-motion .profile-photos button { translate:0 calc(var(--cross,0) * var(--drift)); --drift:-14px; }
+.scroll-motion .profile-photos button:nth-child(2) { --drift:38px; }
+.scroll-motion .profile-photos button:nth-child(3) { --drift:22px; }
+.scroll-motion .profile-photos button:nth-child(4) { --drift:-34px; }
+
+.scroll-motion .schedule div {
+  --row:clamp(0, var(--draw,1) * 2 - var(--delay,0), 1);
+  border-top-color:transparent;
+  background:linear-gradient(currentColor,currentColor) 0 0 / calc(var(--row) * 100%) 1px no-repeat border-box;
+}
+.schedule div:nth-child(2) { --delay:.5; }
+.schedule div:nth-child(3) { --delay:1; }
+
+/* June fills in day by day, then the wedding date is circled. */
+.scroll-motion .calendar td span { opacity:clamp(.18, var(--days,1) * 44 - var(--date,0), 1); }
+.scroll-motion .calendar .wedding-date span {
+  --circle:clamp(0, var(--days,1) * 4 - 3, 1);
+  isolation:isolate; background:none;
+  color:color-mix(in srgb, var(--color-white) calc(var(--circle) * 100%), var(--color-ink));
+}
+.scroll-motion .calendar .wedding-date span::before {
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:50%;
+  background:var(--color-accent); scale:var(--circle);
+}
+.scroll-motion .calendar .wedding-date span::after { scale:var(--circle); }
+
+/* The reply card settles on the page, then it is stamped. */
+.scroll-motion .postcard { --lift:calc(1 - var(--land,1)); translate:0 calc(var(--lift) * 70px); rotate:calc(var(--lift) * -3.5deg); }
+.scroll-motion .postcard-photo img { scale:1.12; translate:0 calc(var(--cross,0) * 5%); }
+.scroll-motion .postmark {
+  --stamp:clamp(0, var(--land,1) * 4 - 3, 1);
+  opacity:var(--stamp); scale:calc(1.5 - var(--stamp) * .5); transform-origin:60% 50%;
+}
+
+.pond { overflow:hidden; }
+.scroll-motion .pond {
+  --shut:calc(1 - var(--open,1));
+  clip-path:inset(0 calc(var(--shut) * 16%) round calc(var(--shut) * 50%) calc(var(--shut) * 50%) 0 0);
+}
+.scroll-motion .pond img { scale:1.08; translate:0 calc(var(--cross,0) * 3.5%); }
+@media (max-width:800px) and (prefers-reduced-motion:no-preference) {
+  .steps { height:165vh; height:165lvh; }
+}
+@media (max-width:800px) {
+  .scroll-motion .steps .scene { clip-path:inset(calc((1 - var(--open,1)) * 17%) calc((1 - var(--open,1)) * 16%)); }
+  .scroll-motion .profile-photos button { --drift:-6px; }
+  .scroll-motion .profile-photos button:nth-child(2) { --drift:18px; }
+  .scroll-motion .profile-photos button:nth-child(3) { --drift:10px; }
+  .scroll-motion .profile-photos button:nth-child(4) { --drift:-14px; }
+  .scroll-motion .postcard { rotate:calc(var(--lift) * -2deg); }
 }
