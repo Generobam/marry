@@ -5,7 +5,7 @@ PC와 모바일에서 사진과 초대 문구를 다르게 배치하는 반응�
 
 ## 내용 수정
 
-`wedding-config.js`에서 신랑·신부 이름, 날짜, 예식장, 홀, 주소, 지도 URL, 교통 안내를 수정하세요. 현재 신랑 노지성, 신부 이지연, 예식장 엘리에나 호텔 서울 강남으로 설정되어 있습니다. 홀과 층수는 확인 후 추가할 수 있습니다. 첫 화면은 AI 연출 이미지 `assets/june.webp`를 화면 전체에 표시합니다. 사용자가 제공한 `assets/wedding-portrait.jpg`는 사진첩에 있습니다. 연락처와 계좌는 사용자가 요청한 디자인 확인용 예시이며 `example: true`로 표시합니다. 실제 정보로 바꾸고 `example: false`로 변경하면 전화·문자 링크가 활성화됩니다. 계좌 복사는 예시 상태에서도 가능합니다.
+`wedding-config.js`에서 신랑·신부 이름, 날짜, 예식장, 홀, 주소, 지도 URL, 교통 안내를 수정하세요. 현재 신랑 노지성, 신부 이지연, 예식장 엘리에나 호텔 서울 강남으로 설정되어 있습니다. 홀과 층수는 확인 후 추가할 수 있습니다. 첫 화면은 AI 화보 `assets/garden-tall.webp`(모바일)와 `assets/garden-wide.webp`(PC)를 화면 전체에 표시합니다. 사용자가 제공한 `assets/wedding-portrait.jpg`는 사진첩에 있습니다. 연락처와 계좌는 사용자가 요청한 디자인 확인용 예시이며 `example: true`로 표시합니다. 실제 정보로 바꾸고 `example: false`로 변경하면 전화·문자 링크가 활성화됩니다. 계좌 복사는 예시 상태에서도 가능합니다.
 
 예식장 주소: 서울특별시 강남구 논현로 645. 주소 확인 출처: [강남구 관광안내 책자](https://visitgangnam.net/images/guidebooks/gangnam-guide-2025.pdf).
 
