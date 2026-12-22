@@ -16,38 +16,36 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=scroll-story">
+  <link rel="stylesheet" href="./styles.css?v=june-cover">
   <link rel="stylesheet" href="./participation.css">
-  <script type="module" src="./app.js?v=scroll-story"></script>
+  <script type="module" src="./app.js?v=june-cover"></script>
 </head>
 <body class="wedding">
   <a class="skip-link" href="#invitation">초대글로 바로가기</a>
   <main id="home">
     <section class="opening" aria-labelledby="hero-title">
       <div class="cover">
+        <div class="cover-photo">
+          <img src="./assets/june.webp" width="1536" height="1024" alt="초여름 햇살 아래 손잡고 걷는 두 사람의 뒷모습을 그린 상상 속 풍경" fetchpriority="high">
+        </div>
+        <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <nav class="mast" aria-label="청첩장 메뉴">
-          <a href="#invitation" aria-label="Message 초대글">MESSAGE <span>↘</span></a>
-          <a href="#wedding-day" aria-label="Information 예식 안내">INFORMATION <span>↘</span></a>
-          <a class="respond" href="#attendance" aria-label="Your Reply 참석 여부 전달">YOUR REPLY <span>↘</span></a>
+          <a href="#invitation" aria-label="Message 초대글">MESSAGE</a>
+          <a href="#wedding-day" aria-label="Information 예식 안내">INFORMATION</a>
+          <a href="#attendance" aria-label="Your Reply 참석 여부 전달">YOUR REPLY</a>
         </nav>
         <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="menu">MENU <span aria-hidden="true"></span></button>
         <div class="cover-title">
-          <h1 id="hero-title" lang="en">Wedding<br><span>Invitation</span></h1>
-          <p><span data-groom>노지성</span> &amp; <span data-bride>이지연</span><br>Wedding Ceremony</p>
-        </div>
-        <img class="portrait" src="./assets/wedding-portrait.jpg" width="1024" height="1280" alt="신랑 노지성, 신부 이지연" fetchpriority="high">
-        <img class="detail" src="./assets/rings.webp" width="1080" height="720" alt="">
-        <div class="landscape">
-          <img src="./assets/june.webp" width="1536" height="1024" alt="초여름 햇살 아래 손잡고 걷는 두 사람을 그린 상상 속 풍경" fetchpriority="high">
-          <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1000V100Q390 97 0 0Z"/></svg>
+          <h1 id="hero-title" lang="en">We’re getting<br>married</h1>
+          <p class="cover-line">같은 곳을 바라보며 걷던 날들이<br>이제, 평생이 됩니다.</p>
+          <p class="cover-names"><span data-groom>노지성</span><i aria-hidden="true">♥</i><span data-bride>이지연</span></p>
         </div>
         <div class="cover-info">
           <a href="#wedding-day" aria-label="예식 일정으로 이동"><time datetime="2027-06-12T11:00:00+09:00"><span data-cover-date>2027.06.12</span> <small data-weekday>(Sat)</small></time></a>
-          <p><span data-time-label>오전 11:00</span>　·　Wedding Ceremony</p>
-          <a class="venue-link" href="#location"><span data-venue-short>엘리에나 호텔 서울 강남</span> <span aria-hidden="true">↘</span></a>
+          <p><span data-time-label>오전 11:00</span></p>
+          <a class="venue-link" href="#location"><span data-venue-short>엘리에나 호텔 서울 강남</span></a>
+          <a class="scroll-cue" href="#invitation" aria-label="초대글 보기"></a>
         </div>
-        <a class="theme-label" href="#theme">Ceremony Theme</a>
-        <div class="theme-mark" lang="en">Share<br>The<br><i>Joy</i></div>
       </div>
     </section>
     <dialog id="menu" aria-label="청첩장 메뉴">
