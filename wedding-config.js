@@ -11,10 +11,10 @@ export const wedding = {
 
 우리의 첫걸음에 함께해 주셔서 고맙습니다.`,
       photos: [
-        ["./assets/profiles/bride-0.webp", "나뭇잎 사이로 햇살을 받는 신부"],
+        ["./assets/profiles/bride-suit.webp", "나뭇잎 그림자 앞에 아이보리 슈트를 입고 선 신부"],
         ["./assets/profiles/bride-1.webp", "리본으로 묶은 흰 꽃다발"],
-        ["./assets/profiles/bride-2.webp", "돌계단 위로 흩날리는 베일"],
-        ["./assets/profiles/bride-3.webp", "정원에 서 있는 신부의 뒷모습"],
+        ["./assets/profiles/bride-veil.webp", "긴 베일을 흩날리는 신부의 흑백 옆모습"],
+        ["./assets/profiles/bride-garden.webp", "올리브 정원에서 뒤돌아보는 신부"],
       ],
     },
     groom: {
@@ -25,10 +25,10 @@ export const wedding = {
 
 예식 날엔 제가 먼저 반갑게 인사드릴게요.`,
       photos: [
-        ["./assets/profiles/groom-0.webp", "햇살이 드는 회랑의 신랑"],
+        ["./assets/profiles/groom-suit.webp", "나뭇잎 그림자 앞에 블랙 슈트를 입고 선 신랑"],
         ["./assets/profiles/groom-1.webp", "나무 탁자 위의 부토니에와 커프스 단추"],
-        ["./assets/profiles/groom-2.webp", "벽에 드리운 두 사람의 그림자"],
-        ["./assets/profiles/groom-3.webp", "손을 잡고 정원 길을 걷는 두 사람"],
+        ["./assets/profiles/groom-cuff.webp", "소매를 매만지는 신랑의 흑백 옆모습"],
+        ["./assets/profiles/groom-garden.webp", "올리브 정원에 선 신랑"],
       ],
     },
   },
