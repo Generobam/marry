@@ -214,20 +214,20 @@ body.album-open { position: fixed; width: 100%; top: var(--album-scroll-top); }
   padding:clamp(84px,13svh,150px) 20px 22px; text-align:center; color:#fffaf0; background:#4a3d2c;
 }
 .cover-photo { position:absolute; inset:0; z-index:-2; }
-.cover-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:44% 70%; }
+.cover-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 100%; }
 .cover::after {
   content:""; position:absolute; inset:0; z-index:-1;
-  background:linear-gradient(#2a2012b3 0%,#2a201266 34%,#2a201200 56%,#2a201200 72%,#1d160ccc 100%);
+  background:linear-gradient(#2a201299 0%,#2a201259 22%,#2a201200 38%,#2a201200 52%,#1d160cb3 78%,#1d160ce0 100%);
 }
 .cover-title { text-shadow:0 1px 18px #1d160c80; }
 #hero-title { font:400 clamp(58px,min(16vw,13svh),132px)/.86 var(--script); letter-spacing:0; }
-.cover-line { font:400 clamp(15px,4vw,20px)/2 "Gowun Batang","Noto Serif CJK KR",serif; margin-top:clamp(14px,2.6svh,28px); word-break:keep-all; }
-.cover-names { display:flex; justify-content:center; gap:14px; margin-top:clamp(10px,2svh,20px); font:400 14px "Gowun Batang",serif; letter-spacing:.18em; }
+.cover-line { font:400 clamp(15px,4vw,20px)/2 "Gowun Batang","Noto Serif CJK KR",serif; word-break:keep-all; }
+.cover-names { display:flex; justify-content:center; gap:14px; margin:4px 0 clamp(10px,2svh,18px); font:400 14px "Gowun Batang",serif; letter-spacing:.18em; }
 .cover-names i { font-style:normal; font-size:10px; align-self:center; opacity:.8; }
 .cover-info { font-family:var(--font-display); text-shadow:0 1px 12px #1d160c99; }
 .cover-info time { font:300 clamp(28px,8vw,40px)/1.2 var(--font-display); letter-spacing:.02em; }
 .cover-info small { font-size:.45em; }
-.cover-info p, .venue-link { font-size:14px; letter-spacing:0; }
+.cover-time, .venue-link { font-size:14px; letter-spacing:0; }
 .venue-link { display:inline-block; padding-block:4px; }
 .scroll-cue { display:block; width:44px; height:44px; margin:4px auto 0; position:relative; }
 .scroll-cue::before { content:""; position:absolute; left:50%; top:4px; width:1px; height:36px; background:linear-gradient(transparent,currentColor); }
@@ -250,21 +250,22 @@ body.album-open { position: fixed; width: 100%; top: var(--album-scroll-top); }
 .menu-toggle { display:none; }
 @media (min-width:791px) and (min-aspect-ratio:1/1) {
   .cover-info { position:absolute; left:40px; bottom:32px; text-align:left; }
+  .cover-names { justify-content:flex-start; }
   .scroll-cue { position:absolute; left:calc(50vw - 62px); margin:0; bottom:-12px; }
 }
 @media (max-height:700px) and (max-aspect-ratio:1/1) {
   .cover { padding-top:72px; padding-bottom:14px; }
   .cover-info time { font-size:26px; }
-  .cover-info p, .cover-info .venue-link { display:inline-block; font-size:12px; margin-inline:4px; }
+  .cover-info .cover-time, .cover-info .venue-link { display:inline-block; font-size:12px; margin-inline:4px; }
   .scroll-cue { display:none; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .cover-photo img { animation:breathe 14s var(--ease-out) both; transform-origin:44% 75%; }
-  .cover-title > *, .cover-info { animation:surface 1.8s var(--ease-out) both; }
+  .cover-photo img { animation:breathe 14s var(--ease-out) both; transform-origin:50% 60%; }
+  .cover-title > *, .cover-info > * { animation:surface 1.8s var(--ease-out) both; }
   #hero-title { animation-delay:.3s; }
   .cover-line { animation-delay:1.2s; }
   .cover-names { animation-delay:2s; }
-  .cover-info { animation-delay:2.4s; }
+  .cover-info > :nth-child(n+3) { animation-delay:2.4s; }
   .petals i { animation:fall var(--t) var(--d) linear infinite; }
   .scroll-cue::before { animation:beckon 2.4s ease-in-out infinite; }
 }
@@ -283,6 +284,8 @@ body.album-open { position: fixed; width: 100%; top: var(--album-scroll-top); }
 body:has(#menu[open]) { overflow:hidden; }
 @media (max-width:790px), (max-aspect-ratio:1/1) {
   .mast { display:none; }
+  .cover-photo img { object-position:86% 100%; }
+  .cover::after { background:linear-gradient(#2a201299 0%,#2a201259 22%,#2a201200 36%,#2a201200 50%,#1d160ca6 68%,#1d160ce0 100%); }
   .menu-toggle { position:absolute; right:18px; top:14px; display:flex; align-items:center; gap:10px; }
   .menu-toggle span { display:grid; place-items:center; width:40px; height:40px; }
   .menu-toggle span::before { content:""; width:22px; height:6px; border-block:1px solid; }

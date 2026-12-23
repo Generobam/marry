@@ -16,9 +16,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=june-cover">
+  <link rel="stylesheet" href="./styles.css?v=garden-cover">
   <link rel="stylesheet" href="./participation.css">
-  <script type="module" src="./app.js?v=june-cover"></script>
+  <script type="module" src="./app.js?v=garden-cover"></script>
 </head>
 <body class="wedding">
   <a class="skip-link" href="#invitation">초대글로 바로가기</a>
@@ -26,7 +26,10 @@
     <section class="opening" aria-labelledby="hero-title">
       <div class="cover">
         <div class="cover-photo">
-          <img src="./assets/june.webp" width="1536" height="1024" alt="초여름 햇살 아래 손잡고 걷는 두 사람의 뒷모습을 그린 상상 속 풍경" fetchpriority="high">
+          <picture>
+            <source media="(max-width:790px), (max-aspect-ratio:1/1)" srcset="./assets/garden-tall.webp" width="1239" height="2220">
+            <img src="./assets/garden-wide.webp" width="2200" height="1228" alt="햇살 드는 올리브 정원을 손잡고 걸으며 마주 보는 두 사람의 AI 화보" fetchpriority="high">
+          </picture>
         </div>
         <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <nav class="mast" aria-label="청첩장 메뉴">
@@ -37,12 +40,12 @@
         <button class="menu-toggle" type="button" aria-haspopup="dialog" aria-controls="menu">MENU <span aria-hidden="true"></span></button>
         <div class="cover-title">
           <h1 id="hero-title" lang="en">We’re getting<br>married</h1>
-          <p class="cover-line">같은 곳을 바라보며 걷던 날들이<br>이제, 평생이 됩니다.</p>
-          <p class="cover-names"><span data-groom>노지성</span><i aria-hidden="true">♥</i><span data-bride>이지연</span></p>
         </div>
         <div class="cover-info">
+          <p class="cover-line">같은 곳을 바라보며 걷던 날들이<br>이제, 평생이 됩니다.</p>
+          <p class="cover-names"><span data-groom>노지성</span><i aria-hidden="true">♥</i><span data-bride>이지연</span></p>
           <a href="#wedding-day" aria-label="예식 일정으로 이동"><time datetime="2027-06-12T11:00:00+09:00"><span data-cover-date>2027.06.12</span> <small data-weekday>(Sat)</small></time></a>
-          <p><span data-time-label>오전 11:00</span></p>
+          <p class="cover-time"><span data-time-label>오전 11:00</span></p>
           <a class="venue-link" href="#location"><span data-venue-short>엘리에나 호텔 서울 강남</span></a>
           <a class="scroll-cue" href="#invitation" aria-label="초대글 보기"></a>
         </div>
